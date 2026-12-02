@@ -578,3 +578,11 @@ html.lenis { scroll-behavior: auto; }
   .facts li { padding-right: 10px; margin-right: 10px; }
   .facts span { font-size: 0.8125rem; }
 }
+
+/* Firefox: размытие фона под шапкой и режим наложения у холста бликов он пересчитывает каждый кадр на процессоре —
+   первый экран падал до 16 кадров/с. Здесь без них: подложка плотнее, блики рисуются обычным наложением. */
+@supports (-moz-appearance: none) {
+  .hdr::before { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(0, 0, 0, 0.8); }
+  .hero .tag { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(0, 0, 0, 0.5); }
+  .hero__lens { mix-blend-mode: normal; }
+}

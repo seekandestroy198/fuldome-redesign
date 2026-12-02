@@ -136,7 +136,7 @@
   var lctx = lens && lens.getContext('2d');
   // EC — центр Земли в долях фото, ER — её радиус в долях ширины фото (замерено по картинке)
   var ECX = 0.4989, ECY = 0.3973, ER = 0.1439;
-  var power = 0, tilt = 0, intro0 = 0, gax = 0, gay = 0;
+  var power = 0, tilt = 0, intro0 = 0, gax = 0, gay = 0, lastKey = '', lastSun = -1, heroY = -1;
   var LW = 0, LH = 0, ldpr = 1;
 
   /* Заготовки бликов рисуются один раз и размываются; в кадре их только копируют. */
@@ -245,6 +245,11 @@
     tilt += (tiltT - tilt) * slow;
     power += ((0.55 + 0.45 * near * near) * intro - power) * slow;
 
+    // Перерисовка только когда свет изменился: в покое холст не трогаем (иначе Firefox тормозит)
+    var key = power.toFixed(3) + '|' + tilt.toFixed(3) + '|' + Math.round(sx) + '|' + Math.round(sy) + '|' + Math.round(LW);
+    if (key === lastKey) return;
+    lastKey = key;
+
     lctx.clearRect(0, 0, LW, LH);
     if (power < 0.004) {
       flare.style.setProperty('--flare', '0'); glint.style.setProperty('--glint', '0');
@@ -294,7 +299,7 @@
 
   function moveHero(y, t, dt) {
     if (!media || y > heroH + 100) return;
-    media.style.transform = 'translate3d(-50%,' + (y * 0.3).toFixed(2) + 'px,0)';
+    if (y !== heroY) { media.style.transform = 'translate3d(-50%,' + (y * 0.3).toFixed(2) + 'px,0)'; heroY = y; }
 
     // Солнце: чем ближе курсор, тем ярче и тем дальше оно выглядывает из-за Земли
     if (sun) {
@@ -306,8 +311,7 @@
         target = Math.pow(near, 1.4);
       }
       glow += (target - glow) * (1 - Math.exp(-dt / 260));
-      var pulse = reduce ? 0 : 0.04 * Math.sin(t * 0.0012);
-      sun.style.setProperty('--sun', (glow + pulse).toFixed(3));
+      if (Math.abs(glow - lastSun) > 0.002) { sun.style.setProperty('--sun', glow.toFixed(3)); lastSun = glow; }
     }
     light(dt, y, t);
   }
