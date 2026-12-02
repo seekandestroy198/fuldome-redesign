@@ -1,0 +1,76 @@
+/* FullDome — токены: цвет, шрифт, отступы, скругления.
+   Градиентов нет нигде. Единственное исключение — объём галочки UI-kit (см. .check в style.css). */
+
+@font-face {
+  font-family: "Overused Grotesk";
+  src: url("../fonts/OverusedGrotesk-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Overused Grotesk";
+  src: url("../fonts/OverusedGrotesk-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Цвет */
+  --bg: #000;
+  --bg-2: #040404;
+  --text: #fff;
+  --text-2: #aaa;          /* второстепенный: 9,4:1 на чёрном */
+  --text-3: #8c8c8c;       /* подписи: 6,3:1 на чёрном */
+  --surface-1: rgba(255, 255, 255, 0.04);
+  --surface-2: rgba(255, 255, 255, 0.08);
+  --surface-3: rgba(255, 255, 255, 0.12);
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.2);
+
+  /* Акцент — --brand из UI-kit (холодный голубой, смешанный с тоном), приглушённый серым на 40 %,
+     чтобы не спорить с монохромом. Только галочки и фокус. */
+  --tone: oklch(0.30 0.09 262);
+  --accent: #6e93ab;
+  --accent: color-mix(in oklab, color-mix(in oklab, oklch(0.76 0.15 220), var(--tone) 25%), #8c8c8c 40%);
+
+  /* Шрифт */
+  --font: "Overused Grotesk", "Onest", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --fs-h1: clamp(2.5rem, 1.6rem + 3.2vw, 3.75rem);      /* 40 → 60 */
+  --fs-h2: clamp(2rem, 1.45rem + 1.9vw, 2.75rem);       /* 32 → 44 */
+  --fs-h3: clamp(1.375rem, 1.2rem + 0.55vw, 1.625rem);  /* 22 → 26 */
+  --fs-lead: clamp(1.125rem, 1.03rem + 0.35vw, 1.3125rem); /* 18 → 21 */
+  --fs-body: 1.0625rem;  /* 17 */
+  --fs-small: 0.9375rem; /* 15 */
+  --fs-num: clamp(2rem, 1.6rem + 1.4vw, 2.75rem);       /* цифры-факты 32 → 44 */
+  --lh-tight: 1.04;
+  --lh-head: 1.12;
+  --lh-body: 1.5;
+  --ls-tight: -0.03em;
+  --ls-head: -0.02em;
+
+  /* Отступы и сетка */
+  --container: 1276px;
+  --gutter: clamp(20px, 5.7vw, 82px);
+  --section: clamp(88px, 4.5rem + 6vw, 160px);
+  --header-h: 68px;
+
+  /* Движение: появление снизу, мягкий ease-out */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-reveal: 0.6s;
+  --rise: 20px;
+
+  /* Скругления */
+  --r-card: 24px;
+  --r-tile: 12px;
+  --r-btn: 10px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-h: 60px;
+    --r-card: 20px;
+  }
+}

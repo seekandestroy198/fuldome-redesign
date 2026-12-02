@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FullDome — кинотеатр-планетарий в вашем городе</title>
+  <meta name="description" content="Мобильный купольный кинотеатр-планетарий 360° под ключ. Демо-показ в Воронеже.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/OverusedGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/OverusedGrotesk-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/lenis.css">
+  <!-- Яндекс.Метрика в пример не вставлена. При переносе на живой сайт вернуть счётчик из старого index.html. -->
+</head>
+
+<body>
+  <!-- Иконки: линия 2, скругления, 24×24 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-check" viewBox="0 0 18 18"><polyline pathLength="1" points="3.5 9.5 7.5 13 14.5 5"/></symbol>
+      <symbol id="i-dome" viewBox="0 0 24 24"><path pathLength="1" d="M3 19h18"/><path pathLength="1" d="M5 19a7 7 0 0 1 14 0"/><path pathLength="1" d="M9.5 19v-2.5a2.5 2.5 0 0 1 5 0V19"/></symbol>
+      <symbol id="i-truck" viewBox="0 0 24 24"><path pathLength="1" d="M14 16.5V7.5A1.5 1.5 0 0 0 12.5 6h-8A1.5 1.5 0 0 0 3 7.5v7.5a1.5 1.5 0 0 0 1.5 1.5"/><path pathLength="1" d="M14 9.5h3.2l3.3 3.6v3.4h-1.7"/><path pathLength="1" d="M9.2 16.5h5.6"/><circle pathLength="1" cx="7" cy="17" r="2"/><circle pathLength="1" cx="17" cy="17" r="2"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path pathLength="1" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle pathLength="1" cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-switch" viewBox="0 0 24 24"><rect pathLength="1" x="2.5" y="7" width="19" height="10" rx="5"/><circle pathLength="1" cx="16.5" cy="12" r="2.2"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path pathLength="1" d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle pathLength="1" cx="12" cy="10" r="2.3"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle pathLength="1" cx="9" cy="8.5" r="3.2"/><path pathLength="1" d="M3 19.5a6 6 0 0 1 12 0"/><path pathLength="1" d="M15.5 5.6a3.2 3.2 0 0 1 0 5.8"/><path pathLength="1" d="M17.6 14.3a6 6 0 0 1 3.4 5.2"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path pathLength="1" d="M12 3c.7 4.7 3.3 7.3 8 8-4.7.7-7.3 3.3-8 8-.7-4.7-3.3-7.3-8-8 4.7-.7 7.3-3.3 8-8z"/></symbol>
+      <symbol id="i-wave" viewBox="0 0 24 24"><path pathLength="1" d="M2.5 9c2 0 2.6-2 4.8-2s2.5 2 4.7 2 2.5-2 4.7-2 2.8 2 4.8 2"/><path pathLength="1" d="M2.5 15c2 0 2.6-2 4.8-2s2.5 2 4.7 2 2.5-2 4.7-2 2.8 2 4.8 2"/></symbol>
+      <symbol id="i-ruble" viewBox="0 0 24 24"><path pathLength="1" d="M9 20.5V3.5h5a4.25 4.25 0 0 1 0 8.5H6.5"/><path pathLength="1" d="M6.5 16h9"/></symbol>
+      <symbol id="i-school" viewBox="0 0 24 24"><path pathLength="1" d="M3 20.5h18"/><path pathLength="1" d="M5.5 20.5v-9L12 7.5l6.5 4v9"/><path pathLength="1" d="M12 7.5v-4l3.2 1.3L12 6"/><path pathLength="1" d="M10 20.5v-4h4v4"/></symbol>
+      <symbol id="i-blocks" viewBox="0 0 24 24"><rect pathLength="1" x="3.5" y="12.5" width="7.5" height="7.5" rx="1.5"/><rect pathLength="1" x="13" y="12.5" width="7.5" height="7.5" rx="1.5"/><rect pathLength="1" x="8.25" y="3.5" width="7.5" height="7.5" rx="1.5"/></symbol>
+      <symbol id="i-bag" viewBox="0 0 24 24"><path pathLength="1" d="M5.2 8h13.6l-1 12.5H6.2z"/><path pathLength="1" d="M9 10.5V7a3 3 0 0 1 6 0v3.5"/></symbol>
+      <symbol id="i-ticket" viewBox="0 0 24 24"><path pathLength="1" d="M3.5 7h17v3.2a1.8 1.8 0 0 0 0 3.6V17h-17v-3.2a1.8 1.8 0 0 0 0-3.6z"/><path pathLength="1" d="M14.5 7.5v1.5M14.5 11.25v1.5M14.5 15v1.5"/></symbol>
+      <symbol id="i-tree" viewBox="0 0 24 24"><path pathLength="1" d="M12 21v-5"/><path pathLength="1" d="M12 3.5 6.5 11h3L6 16h12l-3.5-5h3z"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path pathLength="1" d="M6.5 3.5h3l1.8 4.6-2.3 1.5a11 11 0 0 0 5.4 5.4l1.5-2.3 4.6 1.8v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></symbol>
+    </defs>
+  </svg>
+
+  <canvas class="stars" aria-hidden="true"></canvas>
+
+  <a class="skip" href="#main">К содержанию</a>
+
+  <header class="hdr">
+    <div class="container hdr__in">
+      <a class="logo" href="#hero">FullDome</a>
+
+      <nav class="nav" id="nav" aria-label="Разделы сайта">
+        <ul class="nav__list">
+          <li><a href="#adv">Кинотеатр</a></li>
+          <li><a href="#tech">Технология</a></li>
+          <li><a href="#show">Шоу-программы</a></li>
+          <li><a href="#demo">Демо-показ</a></li>
+          <li><a href="#price">Окупаемость</a></li>
+        </ul>
+        <div class="nav__extra">
+          <a class="btn btn--dark" href="tel:+79525422224">+7 (952) 542-22-24</a>
+          <a class="btn btn--light" href="https://max.ru/u/f9LHodD0cOJyHUC3seDzSyk-CyH_WUBgV88XmrXvwD0lrS1574UAxt6jUTk" target="_blank" rel="noopener">Открыть в MAX</a>
+        </div>
+      </nav>
+
+      <div class="hdr__actions">
+        <a class="btn btn--sm btn--dark" href="tel:+79525422224">+7 (952) 542-22-24</a>
+        <a class="btn btn--sm btn--light" href="https://max.ru/u/f9LHodD0cOJyHUC3seDzSyk-CyH_WUBgV88XmrXvwD0lrS1574UAxt6jUTk" target="_blank" rel="noopener">Открыть в MAX</a>
+        <a class="icon-btn icon-btn--call" href="tel:+79525422224" aria-label="Позвонить: +7 (952) 542-22-24">
+          <svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>
+        </a>
+        <button class="icon-btn burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav"><i></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. Первый экран -->
+    <section class="hero" id="hero">
+      <div class="hero__bg"><div class="hero__media"><img class="hero__img" src="img/zal-1920.webp" srcset="img/zal-820.webp 820w, img/zal-1376.webp 1376w, img/zal-1920.webp 1920w, img/zal-2752.webp 2752w" sizes="(max-width: 767px) 205vw, 182vh" alt="Купол кинотеатра-планетария FullDome изнутри: звёздное небо и зрители" width="2752" height="1636" fetchpriority="high"><span class="hero__sun" aria-hidden="true"><i></i></span><span class="hero__flare" aria-hidden="true"></span><span class="hero__glint" aria-hidden="true"></span></div><canvas class="hero__lens" aria-hidden="true"></canvas></div>
+      <div class="container">
+        <p class="tag" data-reveal><b>Новинка</b>Купольный кинотеатр-планетарий 360°</p>
+        <h1 class="h1" data-reveal>Откройте <span>сферический</span> кинотеатр в&nbsp;своём городе</h1>
+
+        <div class="hero__row">
+          <div data-reveal>
+            <p class="lead">Кино, которое вдохновляет и просвещает. Мобильный купол легко перевезти и поставить где угодно: площадь, школа, парк, ТЦ.</p>
+            <div class="hero__cta">
+              <a class="btn btn--light" href="#zayavka">Оставить заявку</a>
+              <a class="btn btn--dark" href="#tech">Как устроен купол</a>
+            </div>
+          </div>
+          <ul class="facts" data-reveal>
+            <li><b>7,2 м</b><span>диаметр купола</span></li>
+            <li><b>3K</b><span>Ultra Full HD</span></li>
+            <li><b>360°</b><span>звук Dolby Surround</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Квиз, место 1 -->
+    <section class="sec quiz-sec" id="zayavka">
+      <div class="container">
+        <div class="quiz" data-reveal>
+          <div class="quiz__intro">
+            <h2 class="kicker">Заявка</h2>
+            <p class="quiz__lead">Ответьте на 4 коротких вопроса&nbsp;— это займёт меньше минуты. Перезвоним и&nbsp;расскажем, как всё устроить под вашу площадку.</p>
+            <ul class="checklist">
+              <li><span class="check is-on" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Подскажем, где выгоднее ставить купол</li>
+              <li><span class="check is-on" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Пригласим на демо-показ в&nbsp;Воронеж</li>
+            </ul>
+            <p class="quiz__phone">Или позвоните сами:<a href="tel:+79525422224">+7 (952) 542-22-24</a></p>
+          </div>
+          <div class="quiz__card" data-fd-quiz="после первого экрана"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Шоу-программы -->
+    <section class="sec" id="show">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <p class="kicker">Шоу-программы</p>
+          <h2 class="h2">Кино, в котором <span>зритель внутри</span></h2>
+          <p class="sub">Изображение на весь купол над головой: космос, океан, полёт над Землёй. Зрители полулёжа смотрят вверх, и&nbsp;картинка окружает со&nbsp;всех сторон.</p>
+        </div>
+
+        <div class="rows">
+          <article class="row">
+            <div class="row__text" data-reveal>
+              <span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></span>
+              <h3 class="h3">Бесконечный космос</h3>
+              <p>Реалистичное звёздное небо с обзором 360°. Полное погружение в космическое пространство.</p>
+            </div>
+            <figure class="row__photo" data-reveal>
+              <img src="img/zal_solnce.jpg" alt="Зрители под куполом смотрят на Солнце и звёзды" width="1400" height="933" loading="lazy" decoding="async">
+            </figure>
+          </article>
+          <article class="row">
+            <div class="row__text" data-reveal>
+              <span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-wave"/></svg></span>
+              <h3 class="h3">Эффект присутствия</h3>
+              <p>Завораживающий подводный мир и впечатления, как в большом планетарии.</p>
+            </div>
+            <figure class="row__photo" data-reveal>
+              <img src="img/kit_deti1.jpg" alt="Дети под куполом смотрят на кита над головой" width="1248" height="832" loading="lazy" decoding="async">
+            </figure>
+          </article>
+          <article class="row">
+            <div class="row__text" data-reveal>
+              <span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span>
+              <h3 class="h3">Звёздный зал для семьи</h3>
+              <p>Развлечение и отдых для всех, от&nbsp;малышей до&nbsp;взрослых. Вместимость зала: 25&nbsp;человек.</p>
+            </div>
+            <figure class="row__photo" data-reveal>
+              <img src="img/zal_planeta.jpg" alt="Семьи в зале под изображением планеты" width="1360" height="768" loading="lazy" decoding="async">
+            </figure>
+          </article>
+          <article class="row">
+            <div class="row__text" data-reveal>
+              <span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-ruble"/></svg></span>
+              <h3 class="h3">Зарабатывайте на эмоциях</h3>
+              <p>Доступ к эксклюзивным шоу от ведущих мировых студий. Шоу захватывают и приносят прибыль.</p>
+            </div>
+            <figure class="row__photo" data-reveal>
+              <img src="img/cherepaha2.jpg" alt="Морская черепаха на экране купола" width="1184" height="880" loading="lazy" decoding="async">
+            </figure>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Технология -->
+    <section class="sec" id="tech">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <p class="kicker">Технология</p>
+          <h2 class="h2">Как устроен <span>кино-планетарий</span></h2>
+        </div>
+
+        <div class="tech">
+          <figure class="tech__scheme" data-reveal>
+            <img src="img/dome_new.png" alt="Схема купола: оболочка, каркас, вакуумный экран, проекторы и звук" width="1133" height="737" loading="lazy" decoding="async">
+          </figure>
+          <ul class="specs" data-reveal-group>
+            <li class="spec" data-reveal><span class="tile tile--num">1</span><div><b>Оболочка купола</b><span>Водонепроницаемая, из негорючих материалов, есть сертификат МЧС России</span></div></li>
+            <li class="spec" data-reveal><span class="tile tile--num">2</span><div><b>Алюминиевый каркас</b><span>Лёгкий и прочный геодезический каркас</span></div></li>
+            <li class="spec" data-reveal><span class="tile tile--num">3</span><div><b>Вакуумный экран</b><span>Сферический экран на весь купол, картинка Ultra Full HD 3K</span></div></li>
+            <li class="spec" data-reveal><span class="tile tile--num">4</span><div><b>Проекция и звук</b><span>Многопроекторная система и профессиональный объёмный звук Dolby Digital Surround</span></div></li>
+            <li class="spec" data-reveal><span class="tile tile--num">⌀</span><div><b>Купол d 7,2 м, h 4,3 м</b><span>Каркасно-вакуумный купол V-Dome. Вместимость – 25 человек.</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Преимущества -->
+    <section class="sec" id="adv">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <p class="kicker">Преимущества</p>
+          <h2 class="h2">Почему стоит открыть <span>Сферический кинотеатр</span></h2>
+        </div>
+
+        <ul class="lines lines--3" data-reveal-group>
+          <li class="cell"><div data-reveal>
+            <span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-dome"/></svg></span>
+            <h3>Необычный опыт</h3>
+            <p>Сферическое кино с полным погружением, которого нет у обычных кинотеатров.</p>
+          </div></li>
+          <li class="cell"><div data-reveal>
+            <span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg></span>
+            <h3>Мобильность</h3>
+            <p>Легко транспортируется и устанавливается в любом месте: на улице и в помещении.</p>
+          </div></li>
+          <li class="cell"><div data-reveal>
+            <span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></span>
+            <h3>Качество изображения</h3>
+            <p>Не уступает стационарным крупноформатным планетариям.</p>
+          </div></li>
+          <li class="cell"><div data-reveal>
+            <span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-switch"/></svg></span>
+            <h3>Простота</h3>
+            <p>Интуитивно понятная установка и эксплуатация.</p>
+          </div></li>
+          <li class="cell"><div data-reveal>
+            <span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span>
+            <h3>Выездные мероприятия</h3>
+            <p>Школы, детские сады, парки, ДК, торговые центры.</p>
+          </div></li>
+          <li class="cell"><div data-reveal>
+            <span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span>
+            <h3>Широкая аудитория</h3>
+            <p>Показы для взрослых и детей, романтические свидания, школьные и дошкольные группы.</p>
+          </div></li>
+        </ul>
+
+        <p class="adv__wide" data-reveal>
+          <span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></span>
+          <span>Эксклюзивный доступ к&nbsp;зрелищным и&nbsp;познавательным шоу-программам от&nbsp;мировых видеостудий.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. Школы и сады -->
+    <section class="sec" id="groups">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <p class="kicker">Для школ и детских садов</p>
+          <h2 class="h2">Зрелищные показы <span>для школьных и дошкольных групп</span></h2>
+          <p class="sub">Целый класс или группа детского сада в&nbsp;одном зале: космос, океан и&nbsp;планеты над головой.</p>
+        </div>
+        <div class="mosaic" data-reveal-group>
+          <figure class="photo mosaic__big" data-reveal><img src="img/cherepaha.jpg" alt="Дошкольная группа под куполом смотрит на морскую черепаху" width="1491" height="1055" loading="lazy" decoding="async"></figure>
+          <figure class="photo" data-reveal><img src="img/astronavt_deti.jpg" alt="Дети смотрят на космонавта на экране купола" width="1920" height="1280" loading="lazy" decoding="async"></figure>
+          <figure class="photo" data-reveal><img src="img/kit_deti.jpg" alt="Школьники под куполом и кит над ними" width="2496" height="1664" loading="lazy" decoding="async"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Свидания -->
+    <section class="sec" id="date">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <p class="kicker">Для пар</p>
+          <h2 class="h2">Космические <span>свидания</span></h2>
+          <p class="sub">Звёздное небо, свечи и&nbsp;ужин под куполом для двоих.</p>
+        </div>
+        <div class="trio" data-reveal-group>
+          <figure class="photo" data-reveal><img src="img/svidanie_kupol.jpg" alt="Столик для двоих под звёздным куполом" width="1280" height="960" loading="lazy" decoding="async"></figure>
+          <figure class="photo" data-reveal><img src="img/svidanie_para.jpg" alt="Пара под звёздным небом в куполе" width="1248" height="832" loading="lazy" decoding="async"></figure>
+          <figure class="photo" data-reveal><img src="img/svidanie_lepestki.jpg" alt="Свечи и лепестки роз под куполом" width="651" height="510" loading="lazy" decoding="async"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Площадки -->
+    <section class="sec" id="where">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <p class="kicker">Площадки</p>
+          <h2 class="h2">Кино-планетарий <span>можно установить</span></h2>
+        </div>
+        <ul class="places" data-reveal-group tabindex="0" aria-label="Площадки для купола">
+          <li class="place" data-reveal>
+            <img src="img/shkola.jpg" alt="" width="1400" height="933" loading="lazy" decoding="async">
+            <p><span class="tile tile--sm"><svg class="ic" aria-hidden="true"><use href="#i-school"/></svg></span><b>Школа</b></p>
+          </li>
+          <li class="place" data-reveal>
+            <img src="img/detsad.jpg" alt="" width="1400" height="933" loading="lazy" decoding="async">
+            <p><span class="tile tile--sm"><svg class="ic" aria-hidden="true"><use href="#i-blocks"/></svg></span><b>Детский сад</b></p>
+          </li>
+          <li class="place" data-reveal>
+            <img src="img/tc.jpg" alt="" width="1400" height="933" loading="lazy" decoding="async">
+            <p><span class="tile tile--sm"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg></span><b>Торговый центр</b></p>
+          </li>
+          <li class="place" data-reveal>
+            <img src="img/event.jpg" alt="" width="1400" height="933" loading="lazy" decoding="async">
+            <p><span class="tile tile--sm"><svg class="ic" aria-hidden="true"><use href="#i-ticket"/></svg></span><b>Ивент-мероприятия</b></p>
+          </li>
+          <li class="place" data-reveal>
+            <img src="img/park.jpg" alt="" width="1400" height="933" loading="lazy" decoding="async">
+            <p><span class="tile tile--sm"><svg class="ic" aria-hidden="true"><use href="#i-tree"/></svg></span><b>Парк</b></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 9. Видео -->
+    <section class="sec" id="video">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <p class="kicker">Видеопрезентация</p>
+          <h2 class="h2">Посмотрите, <span>как это выглядит</span></h2>
+        </div>
+        <div class="video" data-reveal data-video-desktop="https://fuldome.ru/video.mp4" data-video-mobile="https://fuldome.ru/video-mob.mp4">
+          <img src="img/gory_zvezdy.jpg" alt="" width="1280" height="905" loading="lazy" decoding="async">
+          <button class="video__play" type="button" aria-label="Смотреть видео">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+          </button>
+          <span class="video__cap">Видеопрезентация Сферический</span>
+        </div>
+        <ul class="stats" data-reveal-group>
+          <li data-reveal><b>3K×3K</b><span>разрешение проекции, 10,2&nbsp;мегапикселя</span></li>
+          <li data-reveal><b>8800</b><span>ANSI Lumen яркость</span></li>
+          <li data-reveal><b>10000:1</b><span>контраст</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 10. Демо-показ -->
+    <section class="sec" id="demo">
+      <div class="container demo">
+        <figure class="demo__photo" data-reveal>
+          <div class="demo__img">
+            <img src="img/kupol.webp" srcset="img/kupol-800.webp 800w, img/kupol.webp 1400w" sizes="(max-width: 1023px) 100vw, 620px" alt="Купол кинотеатра-планетария FullDome в Воронеже" width="1400" height="1050" loading="lazy" decoding="async">
+            <p class="demo__badge"><b>9+ лет</b>Работает в Воронеже</p>
+          </div>
+          <figcaption class="demo__addr">
+            <span class="tile tile--sm"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span>
+            <span>
+              <small>Адрес демо-показа</small>
+              <a href="https://yandex.ru/maps/?text=%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6%2C%20%D1%83%D0%BB.%20%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D0%BB%D0%B0%20%D0%9B%D0%B8%D0%B7%D1%8E%D0%BA%D0%BE%D0%B2%D0%B0%2C%202" target="_blank" rel="noopener">Воронеж, ул.&nbsp;Генерала Лизюкова, д.&nbsp;2</a>
+            </span>
+          </figcaption>
+        </figure>
+
+        <div class="demo__body" data-reveal>
+          <p class="kicker">Демо-показ</p>
+          <h2 class="h2">Посмотрите планетарий <span>вживую</span></h2>
+          <div class="demo__text">
+            <p>Уже более 9 лет аналогичный планетарий успешно функционирует в&nbsp;Воронеже (ул.&nbsp;Генерала Лизюкова, д.&nbsp;2). Приглашаю вас посетить объект, чтобы лично оценить его работу и&nbsp;пообщаться со&nbsp;мной.</p>
+            <p>За многолетний опыт в&nbsp;этой сфере я&nbsp;выстроил систему, охватывающую все ключевые этапы: от&nbsp;подбора оборудования и&nbsp;шоу-программ до&nbsp;привлечения первых клиентов и&nbsp;работы с&nbsp;организаторами мероприятий.</p>
+            <p>Я не продаю классическую франшизу с&nbsp;обязательными ежемесячными отчислениями. Вы приобретаете готовое решение «под&nbsp;ключ»&nbsp;— от&nbsp;поиска помещения до&nbsp;налаженного потока клиентов без дополнительных вложений и&nbsp;с&nbsp;гарантией лучшей цены. После покупки вы получаете мою поддержку для решения возникающих задач.</p>
+          </div>
+          <ul class="stats stats--compact">
+            <li><b>9+ лет</b><span>работает в&nbsp;Воронеже</span></li>
+            <li><b>0&nbsp;₽</b><span>ежемесячных отчислений</span></li>
+            <li><b>под ключ</b><span>от&nbsp;помещения до&nbsp;клиентов</span></li>
+          </ul>
+          <div class="demo__call">
+            <p class="demo__call-title">Звоните!</p>
+            <div class="demo__btns">
+              <a class="btn btn--light" href="tel:+79525422224">+7 (952) 542-22-24</a>
+              <a class="btn btn--dark" href="#zayavka">Оставить заявку</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Комплектация и стоимость -->
+    <section class="sec" id="price">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <p class="kicker">Окупаемость</p>
+          <h2 class="h2">Комплектация и стоимость <span>кино-планетария</span></h2>
+        </div>
+        <div class="price">
+          <div class="kit" data-reveal>
+            <h3 class="h3">В комплект оборудования входит</h3>
+            <ul class="checklist checklist--kit">
+              <li><span class="check is-on" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Медиасервер</li>
+              <li><span class="check is-on" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Программное обеспечение на USB-флеш носителе, 1 комплект (ключ и ПО)</li>
+              <li><span class="check is-on" aria-hidden="true"><svg><use href="#i-check"/></svg></span>4 проекционных модуля</li>
+              <li><span class="check is-on" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Калибровочная камера с Fisheye объективом, штативом и коммутацией, комплект в чехле</li>
+              <li><span class="check is-on" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Apple iPad mini</li>
+              <li><span class="check is-on" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Акустика</li>
+              <li><span class="check is-on" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Wi-Fi роутер</li>
+              <li><span class="check is-on" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Электротехническая и силовая коммутация, 1 комплект</li>
+              <li><span class="check is-on" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Каркасно-вакуумный купол V-Dome диаметром 7 м и высотой 4,3 м</li>
+              <li><span class="check is-on" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Стартовый пакет фильмов</li>
+              <li><span class="check is-on" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Руководство пользователя</li>
+            </ul>
+          </div>
+          <div class="pay" data-reveal>
+            <p class="pay__lbl">Стоимость комплекта</p>
+            <p class="pay__sum">3 750 000 ₽</p>
+            <p class="pay__ok">Окупаемость <b>9–12 месяцев</b></p>
+            <div class="pay__btns">
+              <a class="btn btn--light" href="https://max.ru/u/f9LHodD0cOJyHUC3seDzSyk-CyH_WUBgV88XmrXvwD0lrS1574UAxt6jUTk" target="_blank" rel="noopener">Открыть приложение в MAX</a>
+              <a class="btn btn--dark" href="tel:+79525422224">+7 (952) 542-22-24</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. Квиз, место 2 -->
+    <section class="sec quiz-sec" id="zayavka-2">
+      <div class="container">
+        <div class="quiz" data-reveal>
+          <div class="quiz__intro">
+            <p class="kicker">Заявка</p>
+            <h2 class="h2">Узнайте условия покупки <span>для&nbsp;вашей площадки</span></h2>
+            <p class="quiz__text">Ответьте на 4 коротких вопроса&nbsp;— перезвоним, расскажем о&nbsp;комплектации и&nbsp;поможем оценить окупаемость.</p>
+            <ul class="checklist">
+              <li><span class="check is-on" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Цена комплекта и&nbsp;что в&nbsp;него входит</li>
+              <li><span class="check is-on" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Условия покупки и&nbsp;поставки</li>
+              <li><span class="check is-on" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Поддержка после покупки</li>
+            </ul>
+            <p class="quiz__phone">Или позвоните сами:<a href="tel:+79525422224">+7 (952) 542-22-24</a></p>
+          </div>
+          <div class="quiz__card" data-fd-quiz="после блока стоимости"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ftr">
+    <div class="container">
+      <div class="ftr__top">
+        <a class="logo" href="#hero">FullDome</a>
+        <div class="ftr__phone">
+          <a href="tel:+79525422224">+7 (952) 542-22-24</a>
+          <small>сферический кино-планетарий в вашем городе</small>
+        </div>
+        <a class="btn btn--light" href="https://max.ru/u/f9LHodD0cOJyHUC3seDzSyk-CyH_WUBgV88XmrXvwD0lrS1574UAxt6jUTk" target="_blank" rel="noopener">Открыть в MAX</a>
+      </div>
+
+      <section class="seo" id="seo-text" aria-labelledby="seo-title">
+        <div class="seo__body" id="seo-text-body">
+          <h2 class="seo__title" id="seo-title">Кинотеатр 360&nbsp;градусов и&nbsp;мобильный планетарий&nbsp;— свой бизнес под&nbsp;куполом</h2>
+          <p class="seo__lead">Ищете, какой бизнес открыть в&nbsp;маленьком городе, чтобы он приносил стабильный доход и&nbsp;дарил людям эмоции? FullDome предлагает купольный кинотеатр, в&nbsp;котором изображение заполняет всю сферу над&nbsp;головой. Зрители смотрят вверх полулёжа и&nbsp;оказываются внутри фильма: вокруг звёздное небо, подводный мир или полёт над&nbsp;Землёй. Такой формат называют полнокупольным кино, fulldome или просто фулдом. Ещё недавно он был доступен лишь крупным стационарным планетариям, а&nbsp;теперь помещается в&nbsp;мобильный купол.</p>
+          <div class="seo__grid">
+            <div class="seo__item">
+              <h3>Как устроен иммерсивный кинотеатр</h3>
+              <p>Основа комплекта&nbsp;— каркасно-вакуумный купол <span class="nw">V-Dome</span> диаметром 7,2&nbsp;м и&nbsp;высотой 4,3&nbsp;м. Лёгкий алюминиевый каркас собран по&nbsp;схеме геодезического купола, водонепроницаемая оболочка сделана из&nbsp;негорючих материалов и&nbsp;имеет сертификат МЧС России. Вакуумный сферический экран покрывает всю внутреннюю поверхность, поэтому качество изображения сопоставимо с&nbsp;большими кинозалами. Многопроекторная система выдаёт разрешение <span class="nw">3K×3K</span>, а&nbsp;профессиональная акустика Dolby Digital Surround создаёт эффект присутствия. В&nbsp;отличие от&nbsp;надувного планетария, такая конструкция надёжно держит форму, а&nbsp;значит, картинка остаётся ровной.</p>
+            </div>
+            <div class="seo__item">
+              <h3>Где работает передвижной планетарий</h3>
+              <p>Мобильный кинотеатр легко перевезти и&nbsp;поставить там, где есть зрители: на&nbsp;площади, в&nbsp;парке, торговом центре или доме культуры. Отдельное направление&nbsp;— выездной планетарий в&nbsp;школу и&nbsp;детский сад, когда целый класс или группа смотрит познавательную программу о&nbsp;космосе, не&nbsp;покидая здания. Для&nbsp;пар подходят романтические свидания под&nbsp;звёздами, для&nbsp;семей&nbsp;— сеансы выходного дня, для&nbsp;городских праздников&nbsp;— показы на&nbsp;открытом воздухе. Снаружи это аккуратный купольный шатёр, а&nbsp;внутри&nbsp;— цифровой планетарий с&nbsp;полным погружением.</p>
+            </div>
+            <div class="seo__item">
+              <h3>Как открыть планетарий и&nbsp;сколько это стоит</h3>
+              <p>Почему это прибыльный бизнес? Сеанс длится <span class="nw">25–30</span>&nbsp;минут, билет стоит <span class="nw">300–700</span>&nbsp;рублей, зал вмещает 25&nbsp;человек, а&nbsp;показы идут один за&nbsp;другим. Стоимость комплекта&nbsp;— 3&nbsp;750&nbsp;000&nbsp;рублей, срок окупаемости бизнеса&nbsp;— <span class="nw">9–12</span>&nbsp;месяцев. Для&nbsp;сравнения: чтобы открыть кинотеатр с&nbsp;классическим залом, нужны аренда большого помещения, ремонт и&nbsp;заметно больший бюджет. Сферическому кинотеатру хватит небольшой площадки, а&nbsp;выездной бизнес не&nbsp;привязан к&nbsp;одному адресу: летом&nbsp;— парки и&nbsp;фестивали, зимой&nbsp;— учебные заведения и&nbsp;ТЦ. Если вы думаете, куда вложить деньги, это понятные инвестиции в&nbsp;бизнес с&nbsp;наглядной экономикой.</p>
+            </div>
+            <div class="seo__item">
+              <h3>Кому подойдёт кино-планетарий</h3>
+              <p>Не&nbsp;знаете, с&nbsp;чего начать бизнес с&nbsp;нуля, и&nbsp;перебираете идеи для&nbsp;бизнеса? Сферическое кино&nbsp;— перспективный бизнес в&nbsp;2026&nbsp;году и&nbsp;редкая ниша, где конкурентов пока немного. В&nbsp;регионах детского досуга мало, образовательные учреждения охотно приглашают выездные программы, а&nbsp;необычный формат сразу выделяется на&nbsp;фоне привычных аттракционов и&nbsp;быстро обрастает сарафанным радио. Такой детский и&nbsp;образовательный бизнес подходит даже без&nbsp;опыта: установка и&nbsp;эксплуатация интуитивно понятны. Это хорошее решение и&nbsp;для&nbsp;тех, кто уже работает в&nbsp;индустрии развлечений или организует праздники: купол станет новой услугой для&nbsp;постоянных клиентов.</p>
+            </div>
+            <div class="seo__item">
+              <h3>Что входит в&nbsp;готовый бизнес под&nbsp;ключ</h3>
+              <p>Оборудование для&nbsp;планетария поставляется единым комплектом: медиасервер, программное обеспечение с&nbsp;ключом, четыре проекционных модуля, калибровочная камера с&nbsp;объективом fisheye и&nbsp;штативом, Apple <span class="nw">iPad mini</span>, <span class="nw">Wi-Fi</span> роутер, силовая коммутация, сам купол, стартовый пакет фильмов и&nbsp;руководство пользователя. Вы получаете доступ к&nbsp;эксклюзивным шоу ведущих мировых студий и&nbsp;можете расширять репертуар. Вместо того чтобы купить франшизу, вы приобретаете собственное оборудование для&nbsp;бизнеса и&nbsp;сами решаете, где и&nbsp;когда проводить показы.</p>
+            </div>
+            <div class="seo__item">
+              <h3>Как оформить заказ</h3>
+              <p>Хотите открыть своё дело и&nbsp;купить планетарий уже в&nbsp;этом сезоне? Позвоните по&nbsp;номеру <a class="nw" href="tel:+79525422224">+7&nbsp;(952)&nbsp;542-22-24</a>&nbsp;или напишите в&nbsp;<a href="https://max.ru/u/f9LHodD0cOJyHUC3seDzSyk-CyH_WUBgV88XmrXvwD0lrS1574UAxt6jUTk" target="_blank" rel="noopener">MAX</a>: расскажем о&nbsp;комплектации, условиях покупки и&nbsp;поможем оценить окупаемость для&nbsp;вашей площадки.</p>
+            </div>
+          </div>
+        </div>
+        <button class="seo__more btn btn--dark" type="button" aria-controls="seo-text-body" aria-expanded="false" hidden>Читать полностью</button>
+      </section>
+
+      <div class="ftr__legal">
+        <p>Вид деятельности: Планетарий.</p>
+        <p>Информация на сайте не является публичной офертой.</p>
+        <p>ИНН 366516235275; ОГРН 317366800047332</p>
+        <p><a href="https://fuldome.ru/policy.doc">Политика конфиденциальности</a></p>
+        <p>©2017-2026. Все права защищены.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/lenis.min.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+
+</html>
