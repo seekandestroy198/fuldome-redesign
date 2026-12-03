@@ -241,6 +241,12 @@
       var d = Math.atan2(ddy, ddx) - baseAng;
       d = Math.atan2(Math.sin(d), Math.cos(d));
       tiltT = Math.max(-0.5, Math.min(0.5, d * 0.3));
+    } else if (!mouse) {
+      // Телефон: прокрутка вниз как будто поворачивает камеру: ось наклоняется до ~29° и свет чуть разгорается
+      // (фото на телефоне уходит с экрана за ~0,4 высоты, поэтому поворот привязан к ней)
+      var p = Math.min(1, Math.max(0, y / (window.innerHeight * 0.4)));
+      tiltT = 0.5 * p;
+      near = 0.55 * p;
     }
     tilt += (tiltT - tilt) * slow;
     power += ((0.55 + 0.45 * near * near) * intro - power) * slow;
